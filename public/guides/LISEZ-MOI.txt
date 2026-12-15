@@ -1,0 +1,29 @@
+THE CULT OF ARKHAM — KIT JOUEURS V0.6
+
+arkham-roles-et-guide.pdf : 2 pages A4, catalogue au recto et guide au verso.
+arkham-roles.pdf : catalogue des 22 personnages, 1 page A4.
+arkham-guide-joueurs.pdf : règles essentielles, 1 page A4.
+Les fichiers HTML correspondants sont imprimables et proposent un fond blanc.
+Impression conseillée : A4, taille réelle / 100 %, recto verso sur bord long.
+Ne pas ajouter les en-têtes et pieds de page du navigateur.
+emblemes.html : galerie des 22 emblèmes et aperçus sur fond clair / sombre.
+emblems/ : PNG transparents des personnages, également utilisés dans l'app.
+
+Sources : catalogue de l'application src/domain/catalog.ts et règles V0.6.
+Les trois personnages en réserve ne font pas partie des 22 rôles jouables.
+Les précisions de l'app priment pour les cibles « autre joueur », les usages
+à partir de la nuit 2 et les apparences des camps. Aucun changement de règles
+du moteur de jeu n'est apporté par ce kit.
+
+Visuels : 7 emblèmes existants conservés, 15 nouveaux emblèmes créés avec
+l'outil intégré imagegen. Prompts et correspondances dans generation-emblemes.json.
+Les originaux générés sont conservés dans le dossier generated_images de Codex.
+
+Reconstruction depuis arkham_mj (Node 24) :
+  node scripts/build-guides.ts
+  node scripts/render-guides.mjs
+La seconde commande attend un navigateur Chromium local avec le port DevTools
+9223 ouvert. Elle vérifie les images, le nombre de feuilles et les débordements,
+exporte les PDF, puis les captures dans output/guide-previews/.
+
+Direction artistique : parchemin illustré, gravure d’Arkham, bordures tentaculaires et typographies IM Fell embarquées. Décor généré avec imagegen (generation-decor.json). Styles modifiables dans scripts/guide-design.css. Le mode fond blanc retire le décor pour une impression économique.

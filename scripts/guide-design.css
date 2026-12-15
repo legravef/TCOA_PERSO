@@ -1,0 +1,60 @@
+@font-face{font-family:Fell;src:url('fonts/im-fell-english-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:FellSC;src:url('fonts/im-fell-english-sc-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:block}
+@page{size:A4 portrait;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#142521;color:#26271e;font-family:Georgia,serif}
+.sheet{width:210mm;height:297mm;padding:9mm 13mm 12mm;position:relative;background:#f6ecd7 url('arkham-parchemin.png') center/100% 100% no-repeat;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;isolation:isolate}
+.sheet:last-child{break-after:auto}
+header{height:37mm;margin-bottom:3mm;position:relative;text-align:center;padding:3mm 0 0;color:#faeac3;text-shadow:0 2px 6px #0b211a,0 0 18px #0b211a}
+header:before{content:'';position:absolute;inset:0 22mm 7mm;background:radial-gradient(ellipse,#102b23da,transparent 72%);z-index:-1}
+h1{font:40pt/.95 FellSC,Georgia,serif;margin:0;letter-spacing:3px;font-weight:400}
+h1 span{display:block;font:12pt/1.5 Fell,Georgia,serif;letter-spacing:5px}
+header p{font:7pt/1.5 Arial,sans-serif;letter-spacing:1.6px;text-transform:uppercase;margin:4mm 0 0}
+header p:before,header p:after{content:' ◆ ';color:#d2ae66;padding:0 2mm}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+.group{margin-bottom:2.5mm;--camp:#264e45}
+.group.marked{--camp:#7b6330}.group.servant,.group.priest{--camp:#833c32}
+.group h2{display:flex;align-items:center;gap:2mm;font:14pt/1 FellSC,Georgia,serif;letter-spacing:1.1px;color:var(--camp);margin:0 0 1.8mm;padding:1.3mm 0 1.5mm;border-top:1px solid #aa8d55;border-bottom:1px solid #aa8d5577}
+.group h2:before{content:'◆';font-size:7pt}.group h2:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#aa8d55,transparent)}
+.role{display:grid;grid-template-columns:14mm 1fr;gap:1.8mm;padding:.3mm 0;break-inside:avoid;border-bottom:1px solid #826f3b18}
+.role:last-child{border-bottom:0}
+.role img{width:14mm;height:14mm;object-fit:contain;align-self:center;filter:drop-shadow(0 .3mm .3mm #61472025)}
+.role h3{margin:0;color:#263e34;font:11.2pt/1.03 Fell,Georgia,serif}
+.servant h3,.priest h3{color:#703b30}.marked h3{color:#715529}
+.role small{display:block;font:italic 6.7pt/1.1 Georgia,serif;color:#71634e;margin:.35mm 0 .6mm}
+.role p{font:8pt/1.15 Georgia,serif;margin:0}
+.role .extra{font:6.7pt/1.15 Arial,sans-serif;color:#7a4538;margin-top:.7mm}
+.catalogue-notes{display:grid;grid-template-columns:1fr 1fr;gap:7mm;margin-top:2mm}
+.note{border-top:1px solid #b09560;padding:2mm 0 0;font:7.3pt/1.25 Georgia,serif;margin:0}
+.note strong{color:#785533;font-family:FellSC,Georgia,serif;font-size:9pt}
+footer{position:absolute;bottom:9mm;left:15mm;right:15mm;display:flex;justify-content:space-between;font:6.5pt Arial,sans-serif;color:#6b5b40;border-top:1px solid #9a7b4677;padding-top:2mm;background:#f6ecd7b3}
+.guide header{height:45mm;margin-bottom:4mm}
+.guide .hero{display:none}
+.banner{position:relative;background:#203e34;color:#f8edcc;padding:3mm 5mm;margin:0 0 5mm;border:1px solid #ad8b4e;outline:1px solid #ad8b4e;outline-offset:1mm;font:9pt/1.4 Georgia,serif}
+.banner strong{color:#f7d88e;font:12pt/1.25 Fell,Georgia,serif}
+.guide h2{font:17pt/1.1 Fell,Georgia,serif;font-weight:400;color:#2e4a3b;margin:0 0 2mm;border-bottom:1px solid #b0935777;padding-bottom:1.5mm}
+.guide h2 .number{font:8pt Arial,sans-serif;letter-spacing:1px;color:#98783f;display:block;margin-bottom:1mm}
+.guide p,.guide li{font-size:9.2pt;line-height:1.33;margin:0 0 2mm}
+.guide section{margin-bottom:4.5mm}
+.guide .columns>div:first-child>section:first-child>p:first-of-type:first-letter{font:27pt/.8 Fell,Georgia,serif;float:left;margin:.5mm 1.3mm 0 0;color:#795935}
+.guide ol{padding-left:4mm;margin:0}
+.guide strong{color:#244536}
+.guide table{width:100%;border-collapse:collapse;font:8.5pt Arial,sans-serif;margin:2.5mm 0;background:#fff8e14d}
+.guide td,.guide th{text-align:center;padding:2mm 1mm;border-bottom:1px solid #b39458}
+.guide th{text-align:left;color:#294a3d}.guide tr:last-child td{font-weight:bold;background:#a88b4520}
+.toolbar{padding:18px;text-align:center;color:#e5d5b3;font:14px Arial,sans-serif;display:flex;align-items:center;justify-content:center;gap:22px}
+.toolbar button{border:1px solid #c1a56a;background:#ddc394;color:#203e34;font-weight:bold;padding:11px 22px;cursor:pointer}
+.toolbar a{color:inherit;text-underline-offset:4px}
+.economy .sheet{background:white}.economy header{color:#244536;text-shadow:none}.economy header:before{display:none}.economy .banner{background:white;color:#26271e}.economy .banner strong{color:#244536}.economy footer{background:white}
+@media screen{.sheet{margin:24px auto;box-shadow:0 20px 70px #0007}.sheet:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 12px #503e2b30;pointer-events:none}}
+@media print{body{background:white}.toolbar{display:none}.sheet{margin:0;box-shadow:none}}
+
+
+/* Surfaces de lecture : les gravures restent dans les marges. */
+.sheet>.columns{background:linear-gradient(#f8eed9d9,#f8eed955 16%,#f8eed955 78%,#f8eed9e8)}
+.group h2{background:#f8eed9ed}
+.catalogue-notes{background:#f8eed9f0}
+.guide .banner strong{color:#f7d88e}
+.guide header p{font:7pt/1.5 Arial,sans-serif}
+.economy .columns,.economy .group h2,.economy .catalogue-notes{background:white}
+.economy .guide .banner strong{color:#244536}

@@ -1,0 +1,358 @@
+@import "tailwindcss";
+@import "./ui/scenario-colors.css";
+
+/*
+ * Direction A · Le Grimoire noir.
+ * Un livre qu'on lit à la bougie : cuir, page sombre, encre couleur d'os. Une seule lumière chaude,
+ * la bougie, réservée à l'action à faire maintenant. Le jour n'éclaircit pas l'écran : il le réchauffe.
+ * Tous les composants utilisent ces jetons : basculer `data-mood` suffit à changer d'ambiance.
+ */
+@font-face { font-family: "Cormorant"; font-weight: 400; font-display: swap; src: url("./assets/fonts/cormorant-garamond-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant"; font-weight: 500; font-display: swap; src: url("./assets/fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant"; font-weight: 600 700; font-display: swap; src: url("./assets/fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant"; font-style: italic; font-weight: 400; font-display: swap; src: url("./assets/fonts/cormorant-garamond-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant"; font-style: italic; font-weight: 500; font-display: swap; src: url("./assets/fonts/cormorant-garamond-latin-500-italic.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant"; font-style: italic; font-weight: 600 700; font-display: swap; src: url("./assets/fonts/cormorant-garamond-latin-600-italic.woff2") format("woff2"); }
+
+@theme {
+  --font-sans: "Spectral", Georgia, serif;
+  --font-serif: "Cormorant", "Cormorant Garamond", Garamond, Georgia, serif;
+
+  /* Lecture à bout de bras, dans la pénombre : 14 / 15 / 16 px minimum. */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
+
+  /* Nuit : cuir, page, encre d'os. */
+  --color-surface-0: #0e0b09;
+  --color-surface-1: #17120e;
+  --color-surface-2: #201913;
+  --color-surface-3: #2e241b;
+  --color-ink-0: #efe4cc;
+  --color-ink-1: #cdbd9c;
+  --color-ink-2: #a08f74;
+  --color-border: #4a3a2b;
+
+  /* Camps : vert-de-gris et sang séché. Réservés au grimoire et aux écrans du MJ. */
+  --color-good: #93bcad;
+  --color-good-bg: #13221f;
+  --color-evil: #e08273;
+  --color-evil-bg: #2c1512;
+
+  /* La bougie : la seule lumière chaude, pour l'action principale et l'élément en cours. */
+  --color-accent: #e9b25f;
+  --color-warn: #dba657;
+  --color-danger: #c4503f;
+  --color-success: #93bcad;
+}
+
+/* Jour : la même page, plus chaude, jamais claire (la pièce reste sombre). */
+[data-mood="day"] {
+  --color-surface-0: #120d09;
+  --color-surface-1: #1c150f;
+  --color-surface-2: #261c14;
+  --color-surface-3: #35281b;
+  --color-border: #5a4630;
+}
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background: #0e0b09;
+  color: var(--color-ink-0);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Typographie ----------
+ * Cormorant : la voix du livre (noms, titres, citations). Spectral : le texte courant.
+ * Les petites capitales sont agrandies (font-size-adjust) : Cormorant a un œil très petit. */
+.font-display { font-family: var(--font-serif); font-weight: 500; letter-spacing: -.005em; }
+.font-caps { font-family: var(--font-serif); font-weight: 600; text-transform: uppercase; letter-spacing: .14em; font-size-adjust: .5; }
+.font-book { font-family: var(--font-serif); }
+
+/* ---------- Scènes ---------- */
+.scene { position: relative; color: var(--color-ink-0); isolation: isolate; }
+.scene[data-mood="night"] { background: radial-gradient(ellipse 70% 70% at 60% 35%, #20170f, #0e0b09 72%) fixed; }
+.scene[data-mood="day"] { background: radial-gradient(ellipse 75% 80% at 50% 25%, #2b1f13, #120d09 76%) fixed; }
+/* Vignette légère, au-dessus du contenu (sous les images, elle ferait réapparaître leurs bords). */
+.scene::after {
+  content: ""; position: fixed; inset: 0; z-index: 25; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 62%, rgba(0, 0, 0, .38));
+}
+
+/* Bouton principal d'une longue étape : il reste au bas de l'écran, on n'a pas à descendre le chercher. */
+.btn.sticky-cta, .btn.sticky-cta:disabled { position: sticky; bottom: .75rem; z-index: 20; box-shadow: 0 0 0 .75rem color-mix(in srgb, var(--color-surface-0) 85%, transparent), 0 -18px 30px rgba(0, 0, 0, .55); }
+/* Inactif, il reste opaque (sinon la page transparaît dessous) : on l'éteint autrement. */
+.btn.sticky-cta:disabled { opacity: 1; filter: grayscale(.7) brightness(.55); }
+
+/* ---------- Panneaux : une page, un seul filet ---------- */
+.panel {
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  position: relative;
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, .35);
+}
+
+/* Page « à proclamer » : la page qu'on lit à voix haute. Sombre, jamais claire ; pas de signet (choix de l'utilisateur). */
+.parchment {
+  position: relative;
+  color: var(--color-ink-0);
+  background: color-mix(in srgb, var(--color-surface-2) 92%, #3a2a1c);
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .45);
+}
+
+.ornament { display: flex; align-items: center; gap: .6rem; color: var(--color-ink-2); }
+.ornament::before, .ornament::after {
+  content: ""; height: 1px; flex: 1; opacity: .6;
+  background: linear-gradient(90deg, transparent, currentColor, transparent);
+}
+
+/* ---------- Boutons ----------
+ * Primaire = la bougie : une pilule chaude, une seule par écran. Le reste est encre, discret. */
+.btn {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size-adjust: .5;
+  letter-spacing: .03em;
+  border-radius: 3px;
+  transition: filter .15s, background-color .15s, color .15s, transform .1s;
+}
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: .38; cursor: not-allowed; }
+.btn-primary {
+  border-radius: 999px;
+  color: #1a1007;
+  background: radial-gradient(ellipse 90% 140% at 50% 0%, #f6cd88, var(--color-accent));
+  box-shadow: 0 0 28px rgba(233, 178, 95, .16), inset 0 -2px 0 rgba(0, 0, 0, .12);
+}
+.btn-primary:hover:not(:disabled), .btn-danger:hover:not(:disabled) { filter: brightness(1.07); }
+.btn-primary:disabled { box-shadow: none; }
+.btn-danger { border-radius: 999px; background: #8f2f25; color: #f6e8d4; }
+.btn-secondary { border: 1px solid var(--color-border); color: var(--color-ink-0); background: color-mix(in srgb, var(--color-surface-1) 70%, transparent); }
+.btn-secondary:hover:not(:disabled) { background: var(--color-surface-2); border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-border)); }
+.btn-ghost { color: var(--color-ink-1); }
+.btn-ghost:hover:not(:disabled) { color: var(--color-ink-0); background: color-mix(in srgb, var(--color-surface-2) 70%, transparent); }
+
+/* ---------- Jetons : sceaux de cire ----------
+ * L'emblème gravé est serti dans un sceau ; la cire dit le camp (vert-de-gris ou sang séché). */
+.token {
+  display: inline-block; position: relative; flex-shrink: 0; border-radius: 50%; padding: 2px;
+  background: #1a120c;
+  box-shadow: 0 0 0 1px #6b5338, 0 0 0 3px #1a120c, 0 0 0 4px #4a3a2b, 0 6px 14px rgba(0, 0, 0, .7);
+}
+.token-face {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
+}
+.token-investigator .token-face { background: radial-gradient(circle at 40% 35%, #24443d, #0c1917); }
+.token-cultist .token-face { background: radial-gradient(circle at 40% 35%, #5e1f19, #250b09); }
+.token-hidden .token-face { background: radial-gradient(circle at 40% 35%, #3a2a1c, #1a120c); }
+.token-dead { filter: grayscale(1) brightness(.55); }
+.token-monogram { position: relative; font-family: var(--font-serif); font-weight: 600; color: var(--color-ink-0); text-shadow: 0 1px 3px rgba(0,0,0,.85); }
+.token-watermark { display: none; }
+
+/* ---------- La table : deux cercles gravés, rien d'autre ---------- */
+.table-root { container-type: inline-size; }
+.seat-token { width: 15.5cqw; height: 15.5cqw; font-size: 5.6cqw; }
+.seat-name {
+  max-width: 100%; padding: 0 .2em; font-family: var(--font-serif); font-weight: 600;
+  font-size: max(15px, 3.1cqw); line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  color: var(--color-ink-0); text-shadow: 0 1px 6px #000, 0 0 2px #000;
+}
+.seat-name-dead { color: var(--color-ink-2) !important; text-decoration: line-through; text-decoration-thickness: 1px; }
+/* Jetons de rappel (grimoire) : petit sceau à l'emblème du rôle qui a agi, posé sur le bord du jeton du joueur. */
+.reminder-disc {
+  position: absolute; z-index: 2; width: 38%; height: 38%; transform: translate(-50%, -50%); border-radius: 50%; overflow: hidden;
+  display: flex; align-items: center; justify-content: center; pointer-events: none;
+  background: radial-gradient(circle at 40% 35%, #3a2a1c, #1a120c); box-shadow: 0 0 0 1.5px #8a6d48, 0 2px 5px rgba(0,0,0,.7);
+}
+.reminder-disc img { width: 84%; height: 84%; object-fit: contain; }
+.reminder-disc[data-tone="good"] { box-shadow: 0 0 0 2px #6f9c8c, 0 2px 5px rgba(0,0,0,.7); }
+.reminder-disc[data-tone="evil"] { box-shadow: 0 0 0 2px #b8483b, 0 2px 5px rgba(0,0,0,.7); }
+.reminder-chip { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle at 40% 35%, #3a2a1c, #1a120c); box-shadow: 0 0 0 1.5px #8a6d48; }
+.reminder-chip img { width: 84%; height: 84%; object-fit: contain; }
+.reminder-chip[data-tone="good"] { box-shadow: 0 0 0 2px #6f9c8c; }
+.reminder-chip[data-tone="evil"] { box-shadow: 0 0 0 2px #b8483b; }
+/* Nom du rôle sous le nom (vue du MJ) : italique, à la couleur du camp. */
+.seat-role {
+  max-width: 120%; margin-top: -.1em; font-family: var(--font-serif); font-style: italic; font-weight: 500;
+  font-size: max(13px, 2.6cqw); line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  color: var(--color-good); text-shadow: 0 1px 4px #000, 0 0 2px #000;
+}
+.seat-role-cult { color: var(--color-evil); }
+.table-center { font-size: max(13px, 2.8cqw); font-family: var(--font-serif); font-style: italic; color: var(--color-ink-1); text-shadow: 0 0 6px var(--color-surface-0); }
+.table-chart { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--color-border); pointer-events: none; }
+.table-well { position: absolute; inset: 9%; border-radius: 50%; box-shadow: inset 0 0 70px rgba(0, 0, 0, .55); }
+
+/* ---------- Mouvement ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+@keyframes glow { 0%,100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 0%, transparent) } 50% { box-shadow: 0 0 16px 3px color-mix(in srgb, var(--color-accent) 45%, transparent) } }
+@keyframes breathe { 0%,100% { opacity: .8 } 50% { opacity: 1 } }
+@keyframes orbit { to { transform: rotate(360deg) } }
+.screen-enter { animation: rise .35s ease-out both; }
+.glow { animation: glow 2.2s ease-in-out infinite; }
+.breathe { animation: breathe 3.5s ease-in-out infinite; }
+.orbit { transform-origin: 500px 500px; animation: orbit 300s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .screen-enter, .glow, .breathe, .orbit { animation: none; } }
+
+/* ---------- Champs ---------- */
+.field {
+  background: transparent; border: 0; border-bottom: 1px solid var(--color-border); border-radius: 0;
+  padding: .45rem .25rem; font-family: var(--font-serif); font-weight: 500; font-size: 1.25rem; color: var(--color-ink-0);
+}
+.field::placeholder { color: var(--color-ink-2); font-style: italic; }
+.field:focus { outline: none; border-bottom-color: var(--color-accent); box-shadow: 0 1px 0 var(--color-accent); }
+
+/* ---------- Bascule nuit / jour : un fondu au noir, court, sans éclair ---------- */
+@keyframes veil { 0%, 35% { opacity: 1 } 100% { opacity: 0 } }
+@keyframes veil-rise { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+.mood-veil {
+  position: fixed; inset: 0; z-index: 60; pointer-events: none; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: .75rem; animation: veil 1.1s ease-in forwards;
+  background: #0b0806; color: var(--color-ink-0);
+}
+.mood-veil > * { animation: veil-rise .45s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .mood-veil { display: none; } }
+
+/* ---------- Écran tampon : appui maintenu du MJ ---------- */
+.hold-unlock { position: relative; overflow: hidden; -webkit-touch-callout: none; -webkit-user-select: none; }
+.hold-unlock::before { content: ""; position: absolute; inset: 0; transform-origin: left; transform: scaleX(0); background: color-mix(in srgb, var(--color-accent) 30%, transparent); }
+.hold-unlock[data-holding]::before { transform: scaleX(1); transition: transform var(--hold-ms, 600ms) linear; }
+.hold-unlock[data-holding] { color: var(--color-ink-0); border-color: var(--color-accent); }
+
+/* ---------- Bâtons de décompte ---------- */
+.tally { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; }
+.tally > span { display: block; width: 3px; height: 1.1em; background: color-mix(in srgb, var(--color-ink-2) 35%, transparent); }
+.tally > span.on { background: var(--color-ink-0); }
+.tally > span.over { background: var(--color-success); }
+.tally > span.limit { margin-right: 5px; }
+
+/* ---------- Accueil : les illustrations se fondent dans le ciel, sans bord visible ---------- */
+.fade-hero {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent), linear-gradient(to bottom, black 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent), linear-gradient(to bottom, black 92%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.fade-foot {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 22%, black 88%, transparent), linear-gradient(to bottom, transparent, black 40%);
+  mask-image: linear-gradient(to right, transparent, black 22%, black 88%, transparent), linear-gradient(to bottom, transparent, black 40%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* Le fond des illustrations disparaît au profit du ciel : plus aucun rectangle visible. */
+.home-art { mix-blend-mode: lighten; }
+
+/* Le sommaire : papier teinté vers l'or du titre, cadre doré. */
+.parchment-gilded {
+  color: var(--color-ink-0);
+  background: var(--color-surface-1);
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, .45), 0 14px 40px rgba(0, 0, 0, .55);
+}
+
+/* ---------- Direction A : le livre ouvert ---------- */
+.book {
+  position: relative;
+  background: var(--color-surface-1);
+  border: 1px solid var(--color-surface-3);
+  border-radius: 3px 10px 10px 3px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .65), inset 0 0 80px rgba(0, 0, 0, .45);
+}
+@media (min-width: 1024px) {
+  .book { min-height: calc(100vh - 11rem); }
+  /* Le pli central de la double page. */
+  .book::before {
+    content: ""; position: absolute; left: 290px; top: 0; bottom: 0; width: 34px; transform: translateX(-17px); pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(0,0,0,.35) 45%, rgba(0,0,0,.55) 50%, rgba(0,0,0,.35) 55%, transparent);
+  }
+}
+.register { flex-direction: column; padding: 2rem 2rem 1.6rem 2.2rem; border-right: 1px solid var(--color-surface-3); }
+.register-line { display: grid; grid-template-columns: 2.4rem 1fr; align-items: baseline; padding: .32rem 0; font-family: var(--font-serif); font-size: 1.15rem; line-height: 1.2; color: var(--color-ink-2); }
+.register-line i { font-weight: 500; }
+.register-n { font-style: italic; font-size: .95rem; }
+.register-done { color: var(--color-ink-1); }
+.register-tick { color: var(--color-success); font-size: .9rem; }
+.register-cur { color: var(--color-ink-0); font-weight: 600; font-size: 1.32rem; }
+.register-cur .register-n { color: var(--color-accent); }
+.register-cur > span:last-child { box-shadow: inset 0 -1px 0 var(--color-accent); }
+.register-todo { opacity: .75; }
+
+/* Lien discret, en italique : toutes les actions secondaires du livre. */
+.quiet-link {
+  font-family: var(--font-serif); font-style: italic; font-size: 1.1rem; color: var(--color-ink-1);
+  border-bottom: 1px solid var(--color-border); line-height: 1.3; text-align: left;
+}
+.quiet-link:hover:not(:disabled) { color: var(--color-ink-0); border-bottom-color: var(--color-accent); }
+.quiet-link:disabled { opacity: .35; cursor: not-allowed; }
+details > summary.quiet-link { display: inline; list-style: none; }
+details > summary.quiet-link::-webkit-details-marker { display: none; }
+
+/* Choix segmenté (Folie, réponse donnée) : l'option retenue est soulignée à la bougie. */
+.choice { padding: .45rem .9rem; border: 1px solid var(--color-border); border-radius: 3px; font-family: var(--font-serif); font-weight: 600; font-size: 1.12rem; color: var(--color-ink-1); }
+.choice:hover { color: var(--color-ink-0); }
+.choice-on { color: var(--color-ink-0); border-color: var(--color-accent); box-shadow: inset 0 -2px 0 var(--color-accent); background: color-mix(in srgb, var(--color-accent) 10%, transparent); }
+
+/* Tourner la page entre deux réveils. */
+@keyframes page-turn { from { opacity: 0; transform: translateX(14px) } to { opacity: 1; transform: none } }
+.page-turn { animation: page-turn .3s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .page-turn { animation: none; } }
+
+/* Nom à désigner (verdict) : une pilule d'encre ; le nom retenu s'allume à la bougie. */
+.name-pill { padding: .85rem 1rem; border: 1px solid var(--color-border); border-radius: 999px; font-family: var(--font-serif); font-weight: 600; font-size: 1.35rem; color: var(--color-ink-0); transition: background-color .15s, border-color .15s; }
+.name-pill:hover { border-color: color-mix(in srgb, var(--color-accent) 50%, var(--color-border)); }
+.name-pill-on { color: #1a1007; border-color: var(--color-accent); background: radial-gradient(ellipse 90% 140% at 50% 0%, #f6cd88, var(--color-accent)); }
+
+/* Accueil : la couverture du volume. */
+.cover {
+  position: relative; height: 560px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.4rem; text-align: center;
+  background: var(--color-surface-1); border: 1px solid var(--color-surface-3); border-radius: 4px 12px 12px 4px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, .8), inset 14px 0 30px rgba(0, 0, 0, .5);
+}
+.cover-seal {
+  width: 150px; height: 150px; border-radius: 999px; display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #3a2a1c, #120d09); border: 1px solid var(--color-border);
+  box-shadow: 0 0 0 5px var(--color-surface-1), 0 0 0 6px color-mix(in srgb, var(--color-accent) 35%, transparent);
+}
+.cover-seal img { width: 78%; height: 78%; object-fit: contain; }
+.cover-seal.cover-illustration { width: 210px; height: 210px; }
+.cover-seal.cover-illustration img { width: 100%; height: 100%; }
+
+/* Volume en écriture : même couverture en pointillés, comme un livre pas encore relié. */
+.cover-draft { background: color-mix(in srgb, var(--color-surface-1) 70%, transparent); border-style: dashed; }
+.cover-draft .cover-seal img { filter: grayscale(.4) brightness(.85); }
+
+/* La collection : trois dos de livre ; le volume ouvert est souligné à la bougie. */
+.volume-tab {
+  display: flex; flex-direction: column; align-items: center; gap: .3rem; padding: .8rem .4rem .7rem;
+  border: 1px solid var(--color-border); border-radius: 3px 6px 6px 3px; color: var(--color-ink-1);
+  background: linear-gradient(90deg, rgba(0, 0, 0, .35), transparent 18%), var(--color-surface-1);
+  transition: border-color .15s, color .15s, transform .15s;
+}
+.volume-tab img { width: 38px; height: 38px; object-fit: contain; opacity: .75; }
+.volume-tab .font-caps { letter-spacing: .06em; }
+.volume-tab:hover { color: var(--color-ink-0); border-color: color-mix(in srgb, var(--color-accent) 50%, var(--color-border)); transform: translateY(-2px); }
+.volume-tab-on { color: var(--color-ink-0); border-color: var(--color-accent); box-shadow: inset 0 -2px 0 var(--color-accent); background: linear-gradient(90deg, rgba(0, 0, 0, .35), transparent 18%), color-mix(in srgb, var(--color-accent) 10%, var(--color-surface-1)); }
+.volume-tab-on img { opacity: 1; }
+.volume-tab:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .volume-tab { transition: none; } .volume-tab:hover { transform: none; } }
+
+/* Sceau de cire frappé d'un « A » italique couleur bougie : la marque du livre, sans symbole occulte. */
+.seal-mono {
+  display: inline-grid; place-items: center; flex-shrink: 0; border-radius: 999px;
+  font-family: var(--font-serif); font-style: italic; font-weight: 500; line-height: 1; color: var(--color-accent);
+  background: radial-gradient(circle at 42% 36%, #4a1f1a, #2a110e 60%, #170907);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 30%, #5a2a22);
+  box-shadow: inset 0 0 0 4px rgba(0, 0, 0, .25), inset 0 0 0 5px color-mix(in srgb, var(--color-accent) 22%, transparent), 0 6px 16px rgba(0, 0, 0, .5);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .6);
+}
+.cover-seal.seal-mono { font-size: 92px; padding-bottom: 8px; }
+

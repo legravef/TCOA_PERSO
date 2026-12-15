@@ -1,0 +1,11 @@
+/* Three illustrated volumes; labels remain live HTML, never baked into the art. */
+.cover.cover-art{isolation:isolate;overflow:visible;background:#15110d;border:1px solid #8e744b66;justify-content:flex-end;padding:0;gap:0}
+.cover-art .cover-artwork{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;z-index:-2}
+.cover-art::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,transparent 52%,#15110d22 61%,#15110dbe 73%,#15110ded 100%);z-index:-1;pointer-events:none;box-shadow:inset 10px 0 18px #0005}
+.cover-art::before{z-index:2;right:35px;width:24px;height:90px;box-shadow:0 3px 6px #0005}
+.cover-art .cover-art-title{position:absolute;bottom:76px;left:22px;right:22px;font-size:2.55rem;line-height:1.04;color:#f2e7cb;text-shadow:0 2px 12px #000b}
+.cover-art .cover-art-meta{position:absolute;bottom:36px;left:15px;right:15px;color:#c5b28a;font-size:.85rem;letter-spacing:.13em}
+.cover-art.cover-draft{border-style:solid}
+.volume-tab img.volume-cover-thumb{width:42px;height:62px;object-fit:cover;object-position:top;border:1px solid #b49a6055;border-radius:2px;opacity:.8}
+.volume-tab-on img.volume-cover-thumb{opacity:1;border-color:#b49a6099}
+@media(max-width:767px){.cover.cover-art{display:none}}

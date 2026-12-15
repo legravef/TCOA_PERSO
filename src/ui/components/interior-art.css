@@ -1,0 +1,20 @@
+/* Gravures de chapitre : même encre dorée que les couvertures, sans information de jeu. */
+.interior-art { pointer-events: none; user-select: none; flex-shrink: 0; }
+.interior-art img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.interior-art--skyline {
+  width: 36cqw; height: 15cqw; margin: 0 auto 2.5cqw;
+  position: relative; left: 50%; transform: translateX(-50%); opacity: .8;
+  mask-image: linear-gradient(to bottom, #000 65%, transparent 100%);
+}
+.chapter-opening { display: flex; align-items: center; justify-content: center; gap: 1.5rem; padding-block: .5rem; }
+.chapter-opening header { align-items: flex-start; text-align: left; }
+.chapter-opening .interior-art { width: 145px; height: 110px; opacity: .88; }
+.register .interior-art--lantern { width: 100px; height: 145px; margin: auto auto 0; padding-top: 20px; opacity: .8; }
+.chapter-closing { width: 150px; height: 95px; opacity: .85; }
+@media (max-width: 600px) {
+  .chapter-opening { gap: .75rem; }
+  .chapter-opening .interior-art { width: 82px; height: 90px; }
+}
+@media (max-height: 800px) {
+  .register .interior-art--lantern { height: 100px; width: 75px; padding-top: 12px; }
+}

@@ -1,0 +1,61 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Cult of Arkham — Rôles & guide V0.6</title><style>@font-face{font-family:Fell;src:url('fonts/im-fell-english-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:FellSC;src:url('fonts/im-fell-english-sc-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:block}
+@page{size:A4 portrait;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#142521;color:#26271e;font-family:Georgia,serif}
+.sheet{width:210mm;height:297mm;padding:9mm 13mm 12mm;position:relative;background:#f6ecd7 url('arkham-parchemin.png') center/100% 100% no-repeat;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;isolation:isolate}
+.sheet:last-child{break-after:auto}
+header{height:37mm;margin-bottom:3mm;position:relative;text-align:center;padding:3mm 0 0;color:#faeac3;text-shadow:0 2px 6px #0b211a,0 0 18px #0b211a}
+header:before{content:'';position:absolute;inset:0 22mm 7mm;background:radial-gradient(ellipse,#102b23da,transparent 72%);z-index:-1}
+h1{font:40pt/.95 FellSC,Georgia,serif;margin:0;letter-spacing:3px;font-weight:400}
+h1 span{display:block;font:12pt/1.5 Fell,Georgia,serif;letter-spacing:5px}
+header p{font:7pt/1.5 Arial,sans-serif;letter-spacing:1.6px;text-transform:uppercase;margin:4mm 0 0}
+header p:before,header p:after{content:' ◆ ';color:#d2ae66;padding:0 2mm}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+.group{margin-bottom:2.5mm;--camp:#264e45}
+.group.marked{--camp:#7b6330}.group.servant,.group.priest{--camp:#833c32}
+.group h2{display:flex;align-items:center;gap:2mm;font:14pt/1 FellSC,Georgia,serif;letter-spacing:1.1px;color:var(--camp);margin:0 0 1.8mm;padding:1.3mm 0 1.5mm;border-top:1px solid #aa8d55;border-bottom:1px solid #aa8d5577}
+.group h2:before{content:'◆';font-size:7pt}.group h2:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#aa8d55,transparent)}
+.role{display:grid;grid-template-columns:14mm 1fr;gap:1.8mm;padding:.3mm 0;break-inside:avoid;border-bottom:1px solid #826f3b18}
+.role:last-child{border-bottom:0}
+.role img{width:14mm;height:14mm;object-fit:contain;align-self:center;filter:drop-shadow(0 .3mm .3mm #61472025)}
+.role h3{margin:0;color:#263e34;font:11.2pt/1.03 Fell,Georgia,serif}
+.servant h3,.priest h3{color:#703b30}.marked h3{color:#715529}
+.role small{display:block;font:italic 6.7pt/1.1 Georgia,serif;color:#71634e;margin:.35mm 0 .6mm}
+.role p{font:8pt/1.15 Georgia,serif;margin:0}
+.role .extra{font:6.7pt/1.15 Arial,sans-serif;color:#7a4538;margin-top:.7mm}
+.catalogue-notes{display:grid;grid-template-columns:1fr 1fr;gap:7mm;margin-top:2mm}
+.note{border-top:1px solid #b09560;padding:2mm 0 0;font:7.3pt/1.25 Georgia,serif;margin:0}
+.note strong{color:#785533;font-family:FellSC,Georgia,serif;font-size:9pt}
+footer{position:absolute;bottom:9mm;left:15mm;right:15mm;display:flex;justify-content:space-between;font:6.5pt Arial,sans-serif;color:#6b5b40;border-top:1px solid #9a7b4677;padding-top:2mm;background:#f6ecd7b3}
+.guide header{height:45mm;margin-bottom:4mm}
+.guide .hero{display:none}
+.banner{position:relative;background:#203e34;color:#f8edcc;padding:3mm 5mm;margin:0 0 5mm;border:1px solid #ad8b4e;outline:1px solid #ad8b4e;outline-offset:1mm;font:9pt/1.4 Georgia,serif}
+.banner strong{color:#f7d88e;font:12pt/1.25 Fell,Georgia,serif}
+.guide h2{font:17pt/1.1 Fell,Georgia,serif;font-weight:400;color:#2e4a3b;margin:0 0 2mm;border-bottom:1px solid #b0935777;padding-bottom:1.5mm}
+.guide h2 .number{font:8pt Arial,sans-serif;letter-spacing:1px;color:#98783f;display:block;margin-bottom:1mm}
+.guide p,.guide li{font-size:9.2pt;line-height:1.33;margin:0 0 2mm}
+.guide section{margin-bottom:4.5mm}
+.guide .columns>div:first-child>section:first-child>p:first-of-type:first-letter{font:27pt/.8 Fell,Georgia,serif;float:left;margin:.5mm 1.3mm 0 0;color:#795935}
+.guide ol{padding-left:4mm;margin:0}
+.guide strong{color:#244536}
+.guide table{width:100%;border-collapse:collapse;font:8.5pt Arial,sans-serif;margin:2.5mm 0;background:#fff8e14d}
+.guide td,.guide th{text-align:center;padding:2mm 1mm;border-bottom:1px solid #b39458}
+.guide th{text-align:left;color:#294a3d}.guide tr:last-child td{font-weight:bold;background:#a88b4520}
+.toolbar{padding:18px;text-align:center;color:#e5d5b3;font:14px Arial,sans-serif;display:flex;align-items:center;justify-content:center;gap:22px}
+.toolbar button{border:1px solid #c1a56a;background:#ddc394;color:#203e34;font-weight:bold;padding:11px 22px;cursor:pointer}
+.toolbar a{color:inherit;text-underline-offset:4px}
+.economy .sheet{background:white}.economy header{color:#244536;text-shadow:none}.economy header:before{display:none}.economy .banner{background:white;color:#26271e}.economy .banner strong{color:#244536}.economy footer{background:white}
+@media screen{.sheet{margin:24px auto;box-shadow:0 20px 70px #0007}.sheet:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 12px #503e2b30;pointer-events:none}}
+@media print{body{background:white}.toolbar{display:none}.sheet{margin:0;box-shadow:none}}
+
+
+/* Surfaces de lecture : les gravures restent dans les marges. */
+.sheet>.columns{background:linear-gradient(#f8eed9d9,#f8eed955 16%,#f8eed955 78%,#f8eed9e8)}
+.group h2{background:#f8eed9ed}
+.catalogue-notes{background:#f8eed9f0}
+.guide .banner strong{color:#f7d88e}
+.guide header p{font:7pt/1.5 Arial,sans-serif}
+.economy .columns,.economy .group h2,.economy .catalogue-notes{background:white}
+.economy .guide .banner strong{color:#244536}
+</style></head><body><nav class="toolbar"><button onclick="window.print()">Imprimer en A4</button> <label><input type="checkbox" onchange="document.body.classList.toggle('economy',this.checked)"> Fond blanc</label> <a href="arkham-roles-et-guide.pdf">Télécharger le PDF</a></nav><main class="sheet guide"><header><h1><span>The Cult of</span> Arkham</h1><p>Guide express des joueurs · V0.6 · 7–8 joueurs + 1 MJ</p></header><p class="hero">Un culte se cache parmi vous.<br>Enquêtez le jour. Survivez à la nuit. Trouvez le Grand Prêtre.</p><div class="banner"><strong>Les Investigateurs gagnent dès que le Grand Prêtre meurt.</strong><br>Le Culte gagne s’il ne reste que 2 vivants, ou plus aucun Investigateur vivant, tant que le Grand Prêtre est vivant. Les Marqués appartiennent au camp des Investigateurs.</div><div class="columns"><div><section><h2>01 · Votre secret</h2><p>Découvrez votre rôle seul. Gardez votre carte et les écrans privés du MJ secrets. Vous pouvez dire la vérité, cacher une information ou bluffer sur votre rôle.</p><p>Le catalogue est connu de tous, mais pas la composition de la partie. Le MJ conduit les réveils et tranche les règles.</p></section><section><h2>02 · La nuit</h2><p>Fermez les yeux. Attendez le signal du MJ, choisissez vos cibles en silence et rendormez-vous à sa demande. Convenez des gestes avant de commencer.</p><p><strong>Nuit 1 :</strong> le Culte se reconnaît ; le Grand Prêtre reçoit 3 rôles d’Investigateurs absents pour bluffer. Les pouvoirs prévus agissent. Aucun meurtre.</p><p><strong>Dès la nuit 2 :</strong> le Grand Prêtre peut tuer. Les autres rôles agissent selon leur texte. Au matin, le MJ annonce les morts, sans leur rôle ni la cause.</p></section><section><h2>03 · La discussion</h2><p>Échangez en groupe ou en aparté. Croisez les résultats et précisez la nuit où vous les avez reçus : les camps peuvent changer.</p><p>Une nuit sans mort peut venir d’une protection, d’un blocage ou d’une trahison. Elle ne prouve rien à elle seule.</p><p>Demandez une explication au MJ en privé si nécessaire. Mentez sur le jeu, avec respect pour les personnes.</p></section></div><div><section><h2>04 · Le jugement</h2><ol><li>Chaque vivant peut nommer une fois par jour. Chaque joueur ne peut être candidat qu’une fois par jour.</li><li>Votez à main levée, candidat après candidat. Un vivant peut voter à chaque nomination.</li><li>Pour être exécuté, un candidat doit atteindre <strong>au moins la moitié des vivants</strong> et avoir strictement plus de voix que tous les autres.</li></ol><table><tr><th>Vivants</th><td>8</td><td>7</td><td>6</td><td>5</td><td>4</td><td>3</td></tr><tr><th>Voix minimum</th><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td><td>2</td></tr></table><p style="font-size:8pt;margin-top:2mm">La moitié des vivants, arrondie au supérieur.</p><p><strong>Égalité en tête ou seuil non atteint :</strong> aucune exécution. Le Plaideur peut annuler une exécution, sans nouveau vote ce jour-là.</p></section><section><h2>05 · Même mort, jouez</h2><p>Votre rôle reste secret. Vous gardez la parole et gagnez ou perdez avec votre camp. Vous ne pouvez plus nommer ni utiliser votre pouvoir.</p><p>Vous conservez <strong>un seul vote pour tout le reste de la partie</strong>. Choisissez bien quand le dépenser.</p></section><section><h2>06 · Doutez des apparences</h2><p><strong>La Folie est cachée :</strong> vos informations peuvent être fausses et vos effets échouer en silence. Les réponses fausses doivent rester plausibles.</p><p><strong>Le pacte de Dagon :</strong> une seule fois, dès la nuit 3 avec au moins 5 vivants, le Prêtre peut recruter au lieu de tuer. Le recruté rejoint le Culte et perd son pouvoir.</p><p>Le Veilleur et la garde à vue bloquent le pacte ; la tentative est alors consommée. L’Usurpé change aussi de camp s’il est tué par le Grand Prêtre, sans mourir.</p></section></div></div><footer><span>The Cult of Arkham · Prototype à tester · 5 décembre 2026</span><span>Guide joueurs · 2 / 2</span></footer></main></body></html>

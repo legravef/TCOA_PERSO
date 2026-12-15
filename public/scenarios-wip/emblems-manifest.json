@@ -1,0 +1,129 @@
+{
+  "technique": "SVG dessinés en code, sans génération bitmap",
+  "icons": [
+    {
+      "id": "procureur",
+      "name": "Procureur",
+      "file": "emblems/procureur.svg"
+    },
+    {
+      "id": "dissident",
+      "name": "Dissident",
+      "file": "emblems/dissident.svg"
+    },
+    {
+      "id": "prophete",
+      "name": "Prophète",
+      "file": "emblems/prophete.svg"
+    },
+    {
+      "id": "tribun",
+      "name": "Tribun",
+      "file": "emblems/tribun.svg"
+    },
+    {
+      "id": "magistrat",
+      "name": "Magistrat",
+      "file": "emblems/magistrat.svg"
+    },
+    {
+      "id": "debiteur",
+      "name": "Débiteur",
+      "file": "emblems/debiteur.svg"
+    },
+    {
+      "id": "porte_malheur",
+      "name": "Porte-Malheur",
+      "file": "emblems/porte_malheur.svg"
+    },
+    {
+      "id": "faussaire",
+      "name": "Faussaire",
+      "file": "emblems/faussaire.svg"
+    },
+    {
+      "id": "marionnettiste",
+      "name": "Marionnettiste",
+      "file": "emblems/marionnettiste.svg"
+    },
+    {
+      "id": "hastur",
+      "name": "Prêtre d’Hastur",
+      "file": "emblems/hastur.svg"
+    },
+    {
+      "id": "telepathe",
+      "name": "Télépathe",
+      "file": "emblems/telepathe.svg"
+    },
+    {
+      "id": "confesseur",
+      "name": "Confesseur",
+      "file": "emblems/confesseur.svg"
+    },
+    {
+      "id": "occultiste",
+      "name": "Occultiste",
+      "file": "emblems/occultiste.svg"
+    },
+    {
+      "id": "dechiffreur",
+      "name": "Déchiffreur",
+      "file": "emblems/dechiffreur.svg"
+    },
+    {
+      "id": "negociateur",
+      "name": "Négociateur",
+      "file": "emblems/negociateur.svg"
+    },
+    {
+      "id": "gardien",
+      "name": "Gardien",
+      "file": "emblems/gardien.svg"
+    },
+    {
+      "id": "revenant",
+      "name": "Revenant",
+      "file": "emblems/revenant.svg"
+    },
+    {
+      "id": "miroir",
+      "name": "Miroir",
+      "file": "emblems/miroir.svg"
+    },
+    {
+      "id": "parjure",
+      "name": "Parjure",
+      "file": "emblems/parjure.svg"
+    },
+    {
+      "id": "murmureur",
+      "name": "Murmureur",
+      "file": "emblems/murmureur.svg"
+    },
+    {
+      "id": "imposteur",
+      "name": "Imposteur",
+      "file": "emblems/imposteur.svg"
+    },
+    {
+      "id": "voleur_secrets",
+      "name": "Voleur de secrets",
+      "file": "emblems/voleur_secrets.svg"
+    },
+    {
+      "id": "maitre_chanteur",
+      "name": "Maître chanteur",
+      "file": "emblems/maitre_chanteur.svg"
+    },
+    {
+      "id": "tsathoggua",
+      "name": "Prêtre de Tsathoggua",
+      "file": "emblems/tsathoggua.svg"
+    }
+  ],
+  "scenarios": [
+    "innsmouth",
+    "abime"
+  ]
+}

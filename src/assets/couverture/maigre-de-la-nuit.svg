@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- « Le Maigre de la nuit » : illustration originale, gravure or et os sur cuir. -->
+  <defs>
+    <clipPath id="c"><circle cx="100" cy="100" r="100"/></clipPath>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 2H4" stroke="#efe4cc" stroke-width=".5" opacity=".09"/></pattern>
+    <radialGradient id="moon" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#f6ecd6"/><stop offset=".7" stop-color="#e5d3ad"/><stop offset="1" stop-color="#bfa47a"/></radialGradient>
+    <pattern id="moonhatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><path d="M0 1.5H3" stroke="#8a6f4a" stroke-width=".45" opacity=".35"/></pattern>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="200" height="200" fill="#120d09"/>
+    <rect width="200" height="200" fill="url(#hatch)"/>
+    <g fill="#efe4cc"><circle cx="30" cy="40" r=".9"/><circle cx="52" cy="22" r=".7"/><circle cx="168" cy="34" r=".9"/><circle cx="178" cy="78" r=".6"/><circle cx="20" cy="96" r=".6"/></g>
+    <!-- lune pleine, gravée -->
+    <circle cx="100" cy="88" r="56" fill="url(#moon)"/>
+    <circle cx="100" cy="88" r="56" fill="url(#moonhatch)"/>
+    <g fill="#a88d64" opacity=".3"><circle cx="80" cy="70" r="7"/><circle cx="122" cy="104" r="5"/><circle cx="114" cy="66" r="3"/></g>
+    <!-- la créature : ailes membraneuses, cornes, sans visage, queue barbelée -->
+    <g fill="#0b0806" stroke="#e9b25f" stroke-opacity=".5" stroke-width=".7" stroke-linejoin="round">
+      <path id="wing" d="M101 86C110 72 128 56 166 44L172 40L168 50C162 60 166 68 176 72C164 74 158 80 158 90L154 86C148 86 142 92 140 100L136 96C130 96 124 100 122 106L118 100C112 100 108 102 104 106Z"/>
+      <use href="#wing" transform="translate(200 0) scale(-1 1)"/>
+      <path d="M100 118C104 132 112 142 126 146L132 142L130 152L122 148C108 146 100 134 97 120Z"/>
+      <path d="M94 104C94 94 96 84 100 82C104 84 106 94 106 104C106 114 104 122 100 124C96 122 94 114 94 104Z"/>
+      <path d="M95.5 82C93 74 90 66 84 60C92 64 97 70 99 78Z"/>
+      <path d="M104.5 82C107 74 110 66 116 60C108 64 103 70 101 78Z"/>
+      <path d="M96 78Q100 70 104 78Q104 84 100 86Q96 84 96 78Z"/>
+      <path fill="none" d="M96 122L90 136L86 138M104 122L110 136L114 138"/>
+    </g>
+    <!-- nervures des ailes -->
+    <g fill="none" stroke="#e9b25f" stroke-opacity=".3" stroke-width=".5">
+      <path d="M104 88L166 46M106 92L176 72M108 96L158 90M110 99L140 100M112 102L122 106"/>
+      <path d="M96 88L34 46M94 92L24 72M92 96L42 90M90 99L60 100M88 102L78 106"/>
+    </g>
+    <!-- toits d'Arkham -->
+    <path fill="#0b0806" stroke="#e9b25f" stroke-opacity=".45" stroke-width=".7" d="M-2 200V170H12L18 158H34L40 170H48V160L62 150L76 160V168H86V150L92 128L98 150V168H108L114 156H130L136 168H146V156L158 146L170 156V166H202V200Z"/>
+    <g fill="#e9b25f"><rect x="24" y="176" width="3" height="4"/><rect x="66" y="168" width="3" height="4" opacity=".7"/><rect x="91" y="156" width="2" height="4" opacity=".8"/><rect x="120" y="174" width="3" height="4"/><rect x="157" y="160" width="3" height="4" opacity=".6"/></g>
+  </g>
+  <circle cx="100" cy="100" r="98.5" fill="none" stroke="#e9b25f" stroke-opacity=".35"/>
+</svg>

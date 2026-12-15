@@ -1,0 +1,8 @@
+node_modules/
+dist/
+sim-output/
+output/
+design-audit/
+*.log
+.DS_Store
+.env*

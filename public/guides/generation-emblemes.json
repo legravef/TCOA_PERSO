@@ -1,0 +1,105 @@
+{
+  "mode": "imagegen built-in",
+  "date": "2026-12-05",
+  "preserved": [
+    "armitage",
+    "carter",
+    "west",
+    "zann",
+    "pickman",
+    "curwen",
+    "keziah"
+  ],
+  "generated": [
+    {
+      "id": "peaslee",
+      "prompt": "Create one isolated game role emblem: antique brass binoculars with a small engraved eye on the bridge, for Guetteur / Nathaniel Peaslee. Lovecraft 1920s occult investigation, hand engraved ink hatching, muted antique gold and blue grey enamel, bold readable silhouette at 48px, detailed but compact, no text, no letters, no frame, centered with generous transparent padding. Match old medical syringe token reference aesthetic, not photorealistic. Transparent background.",
+      "file": "emblems/peaslee.png",
+      "source": "C:\\Users\\flegrave\\.codex\\generated_images\\01a247a9-4c61-7ba1-aed3-c80de93aecb0\\exec-cf0ad258-16c4-48bd-bbba-bf0912bc0e6a.png"
+    },
+    {
+      "id": "ammi",
+      "prompt": "Use case: logo-brand. One isolated game role emblem for Témoin: an antique oil lantern with a single eye inside the glass. 1920s Lovecraft occult investigation. Hand engraved ink hatching, muted antique gold and blue grey enamel, bold readable silhouette at 48px, detailed compact vintage object illustration. Centered with 12% empty padding. Transparent background, NO background glow, NO shadows outside object, no text, no letters, no frame, no scenery.",
+      "file": "emblems/ammi.png",
+      "source": "C:\\Users\\flegrave\\.codex\\generated_images\\01a247a9-4c61-7ba1-aed3-c80de93aecb0\\exec-7f2a1722-7398-4074-b6df-5c6643566fe8.png"
+    },
+    {
+      "id": "angell",
+      "prompt": "Use case: logo-brand. One isolated game role emblem for Archiviste: a tied bundle of archival scrolls and a wax seal. 1920s Lovecraft occult investigation. Hand engraved ink hatching, muted antique gold and blue grey enamel, bold readable silhouette at 48px, detailed compact vintage object illustration. Centered with 12% empty padding. Transparent background, NO background glow, NO shadows outside object, no text, no letters, no frame, no scenery.",
+      "file": "emblems/angell.png",
+      "source": "C:\\Users\\flegrave\\.codex\\generated_images\\01a247a9-4c61-7ba1-aed3-c80de93aecb0\\exec-a50f4b19-7fc4-4379-8498-9b053bad1a05.png"
+    },
+    {
+      "id": "dyer",
+      "prompt": "Use case: logo-brand. One isolated game role emblem for Explorateur: an expedition compass over two jagged mountain peaks. 1920s Lovecraft occult investigation. Hand engraved ink hatching, muted antique gold and blue grey enamel, bold readable silhouette at 48px, detailed compact vintage object illustration. Centered with 12% empty padding. Transparent background, NO background glow, NO shadows outside object, no text, no letters, no frame, no scenery.",
+      "file": "emblems/dyer.png",
+      "source": "C:\\Users\\flegrave\\.codex\\generated_images\\01a247a9-4c61-7ba1-aed3-c80de93aecb0\\exec-641b2652-cd95-4623-ada6-4dd73fa3dcab.png"
+    },
+    {
+      "id": "legrasse",
+      "prompt": "Use case: logo-brand. One isolated game role emblem for Policier: an old police badge and closed handcuffs. 1920s Lovecraft occult investigation. Hand engraved ink hatching, muted antique gold and blue grey enamel, bold readable silhouette at 48px, detailed compact vintage object illustration. Centered with 12% empty padding. Transparent background, NO background glow, NO shadows outside object, no text, no letters, no frame, no scenery.",
+      "file": "emblems/legrasse.png",
+      "source": "C:\\Users\\flegrave\\.codex\\generated_images\\01a247a9-4c61-7ba1-aed3-c80de93aecb0\\exec-e59c20d6-0dc6-4061-a9a7-f7e80d77753e.png"
+    },
+    {
+      "id": "danforth",
+      "prompt": "Use case: logo-brand. One isolated game role emblem for Leurre: two opposing ravens linked by a curved arrow. 1920s Lovecraft occult investigation. Hand engraved ink hatching, muted antique gold and blue grey enamel, bold readable silhouette at 48px, detailed compact vintage object illustration. Centered with 12% empty padding. Transparent background, NO background glow, NO shadows outside object, no text, no letters, no frame, no scenery.",
+      "file": "emblems/danforth.png",
+      "source": "C:\\Users\\flegrave\\.codex\\generated_images\\01a247a9-4c61-7ba1-aed3-c80de93aecb0\\exec-c0dfd98a-9c5c-4e40-87de-83cc927b0c91.png"
+    },
+    {
+      "id": "thurston",
+      "prompt": "Use case: logo-brand. One isolated game role emblem for Plaideur: a balanced brass justice scale with a quill. 1920s Lovecraft occult investigation. Hand engraved ink hatching, muted antique gold and blue grey enamel, bold readable silhouette at 48px, detailed compact vintage object illustration. Centered with 12% empty padding. Transparent background, NO background glow, NO shadows outside object, no text, no letters, no frame, no scenery.",
+      "file": "emblems/thurston.png",
+      "source": "C:\\Users\\flegrave\\.codex\\generated_images\\01a247a9-4c61-7ba1-aed3-c80de93aecb0\\exec-6ba71c4d-2416-416f-bb1a-1d505f6d2fe1.png"
+    },
+    {
+      "id": "zadok",
+      "prompt": "Use case: logo-brand. One isolated game role emblem for Ivrogne: a tilted cracked liquor bottle with two drops. 1920s Lovecraft occult investigation. Hand engraved ink hatching, muted antique gold and blue grey enamel, bold readable silhouette at 48px, detailed compact vintage object illustration. Centered with 12% empty padding. Transparent background, NO background glow, NO shadows outside object, no text, no letters, no frame, no scenery.",
+      "file": "emblems/zadok.png",
+      "source": "C:\\Users\\flegrave\\.codex\\generated_images\\01a247a9-4c61-7ba1-aed3-c80de93aecb0\\exec-8a16bef3-90e8-4fa6-9f05-eb94eeb7eb05.png"
+    },
+    {
+      "id": "derby",
+      "prompt": "Use case: logo-brand. One isolated game role emblem for Usurpé: a split theatrical mask with a second face emerging. 1920s Lovecraft occult investigation. Hand engraved ink hatching, muted antique gold and blue grey enamel, bold readable silhouette at 48px, detailed compact vintage object illustration. Centered with 12% empty padding. Transparent background, NO background glow, NO shadows outside object, no text, no letters, no frame, no scenery.",
+      "file": "emblems/derby.png",
+      "source": "C:\\Users\\flegrave\\.codex\\generated_images\\01a247a9-4c61-7ba1-aed3-c80de93aecb0\\exec-0afe5bf0-52d0-4b1d-ac31-afc9e4a2d918.png"
+    },
+    {
+      "id": "olmstead",
+      "prompt": "Use case: logo-brand. One isolated game role emblem for Sang-Maudit: a blood drop enclosing a fish skeleton. 1920s Lovecraft occult investigation. Hand engraved ink hatching, muted antique gold and blue grey enamel, bold readable silhouette at 48px, detailed compact vintage object illustration. Centered with 12% empty padding. Transparent background, NO background glow, NO shadows outside object, no text, no letters, no frame, no scenery.",
+      "file": "emblems/olmstead.png",
+      "source": "C:\\Users\\flegrave\\.codex\\generated_images\\01a247a9-4c61-7ba1-aed3-c80de93aecb0\\exec-338883f8-d173-40b1-a554-dc6c3787614b.png"
+    },
+    {
+      "id": "delapore",
+      "prompt": "Use case: logo-brand. One isolated game role emblem for Dément: a cracked bell with a small rat at its base. 1920s Lovecraft occult investigation. Hand engraved ink hatching, muted antique gold and blue grey enamel, bold readable silhouette at 48px, detailed compact vintage object illustration. Centered with 12% empty padding. Transparent background, NO background glow, NO shadows outside object, no text, no letters, no frame, no scenery.",
+      "file": "emblems/delapore.png",
+      "source": "C:\\Users\\flegrave\\.codex\\generated_images\\01a247a9-4c61-7ba1-aed3-c80de93aecb0\\exec-b0db1e8e-3186-4d27-af0c-72474fe0ec09.png"
+    },
+    {
+      "id": "wilbur",
+      "prompt": "Use case: logo-brand. One isolated game role emblem for Entraveur: a knotted chain binding a clawed hand. 1920s Lovecraft occult investigation. Hand engraved ink hatching, muted antique gold and blue grey enamel, bold readable silhouette at 48px, detailed compact vintage object illustration. Centered with 12% empty padding. Transparent background, NO background glow, NO shadows outside object, no text, no letters, no frame, no scenery.",
+      "file": "emblems/wilbur.png",
+      "source": "C:\\Users\\flegrave\\.codex\\generated_images\\01a247a9-4c61-7ba1-aed3-c80de93aecb0\\exec-ba8e23a4-3360-4b76-ab58-b386220760d4.png"
+    },
+    {
+      "id": "suydam",
+      "prompt": "Use case: logo-brand. One isolated game role emblem for Espion: a keyhole with a watchful eye and small key. 1920s Lovecraft occult investigation. Hand engraved ink hatching, muted antique gold and blue grey enamel, bold readable silhouette at 48px, detailed compact vintage object illustration. Centered with 12% empty padding. Transparent background, NO background glow, NO shadows outside object, no text, no letters, no frame, no scenery.",
+      "file": "emblems/suydam.png",
+      "source": "C:\\Users\\flegrave\\.codex\\generated_images\\01a247a9-4c61-7ba1-aed3-c80de93aecb0\\exec-66795bd6-8646-4c80-a7fb-2b99fe1c06b5.png"
+    },
+    {
+      "id": "castro",
+      "prompt": "Use case: logo-brand. One isolated game role emblem for Prêtre de Cthulhu: a small winged octopus-headed Cthulhu idol. 1920s Lovecraft occult investigation. Hand engraved ink hatching, muted antique gold and blue grey enamel, bold readable silhouette at 48px, detailed compact vintage object illustration. Centered with 12% empty padding. Transparent background, NO background glow, NO shadows outside object, no text, no letters, no frame, no scenery.",
+      "file": "emblems/castro.png",
+      "source": "C:\\Users\\flegrave\\.codex\\generated_images\\01a247a9-4c61-7ba1-aed3-c80de93aecb0\\exec-acdbbc97-2c70-421e-a2e9-029b63a670cf.png"
+    },
+    {
+      "id": "obed",
+      "prompt": "Use case: logo-brand. One isolated game role emblem for Prêtre de Dagon: a fish-headed Dagon idol holding a trident. 1920s Lovecraft occult investigation. Hand engraved ink hatching, muted antique gold and blue grey enamel, bold readable silhouette at 48px, detailed compact vintage object illustration. Centered with 12% empty padding. Transparent background, NO background glow, NO shadows outside object, no text, no letters, no frame, no scenery.",
+      "file": "emblems/obed.png",
+      "source": "C:\\Users\\flegrave\\.codex\\generated_images\\01a247a9-4c61-7ba1-aed3-c80de93aecb0\\exec-9a5214df-ecad-4f07-a896-ea4dd72bedb1.png"
+    }
+  ]
+}
